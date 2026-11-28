@@ -1,38 +1,38 @@
-//var m = new Matrix(3,2);
-
-function Matrix (rows, cols){
+//let m = new Matrix(3,2);
+class Matrix{
+constructor(rows, cols){
     this.rows = rows;
     this.cols = cols;
     this.matrix = [];
 
 
-    for (var i = 0; i < this.rows; i++){
+    for (let i = 0; i < this.rows; i++){
         this.matrix[i] = [];
-        for (var j = 0; j < this.cols; j++){
+        for (let j = 0; j < this.cols; j++){
             this.matrix[i][j] = 0;
         }
     }    
 }
 
-Matrix.prototype.randomize = function(){
-   for (var i = 0; i < this.rows; i++){
-        for (var j = 0; j < this.cols; j++){
+randomize (){
+   for (let i = 0; i < this.rows; i++){
+        for (let j = 0; j < this.cols; j++){
             this.matrix[i][j] = Math.floor(Math.random() * 10);
         }
    }
 }
-Matrix.prototype.add = function(n){
+add (n){
 
     if(n instanceof Matrix){
-        for (var i = 0; i < this.rows; i++){
-            for (var j = 0; j < this.cols; j++){
+        for (let i = 0; i < this.rows; i++){
+            for (let j = 0; j < this.cols; j++){
                 this.matrix[i][j] += n.matrix[i][j];
             }
         }
 
     }else{
-         for (var i = 0; i < this.rows; i++){
-            for (var j = 0; j < this.cols; j++){
+         for (let i = 0; i < this.rows; i++){
+            for (let j = 0; j < this.cols; j++){
                 this.matrix[i][j] += n;
             }
          }
@@ -40,21 +40,40 @@ Matrix.prototype.add = function(n){
     }
 }
 
-Matrix.prototype.multiply = function(n){
+multiply(n){
    
    if(n instanceof Matrix){
-        for (var i = 0; i < this.rows; i++){
-            for (var j = 0; j < this.cols; j++){
-                this.matrix[i][j] *= n.matrix[i][j];
-            }
+
+    // matrix product
+        if(this.cols !== n.rows){
+            
+            console.log('Columns of A must match rows of B')
+            return undefined;
         }
 
+        let a = this;
+        let b = n;
+        let result = new Matrix(this.rows, n.cols);
+        for (let i = 0; i < result.rows; i++){
+            for (let j = 0; j < result.cols; j++){
+                // dot product of values in col
+                let sum = 0;
+                for(let k = 0; k < a.cols; k++){
+                    sum += a.matrix[i][k] * b.matrix[k][j];
+                }
+                result.matrix[i][j] = sum;
+            }
+        }
+        console.log(result);
+        return result;
+
     }else{
-   
-    for (var i = 0; i < this.rows; i++){
-        for (var j = 0; j < this.cols; j++){
+        // scalar product
+    for (let i = 0; i < this.rows; i++){
+        for (let j = 0; j < this.cols; j++){
             this.matrix[i][j] *= n;
             }
         }
     }
+}
 }
