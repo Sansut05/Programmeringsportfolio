@@ -5,4 +5,13 @@ this.hidden_nodes = hidden_nodes
 this.output_nodes = output_nodes;
 
     }
+
+    feedforward(input){
+
+        //lots of matraix math
+
+
+        return guess;
+
+    }
 }
