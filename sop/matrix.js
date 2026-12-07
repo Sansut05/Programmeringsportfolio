@@ -4,6 +4,8 @@ constructor(rows, cols){
     this.rows = rows;
     this.cols = cols;
     this.data = [];
+    //console.log(rows, cols)
+    this.data = Array(this.rows).fill().map(() => Array(this.cols).fill(0));
 
 
     for (let i = 0; i < this.rows; i++){
@@ -21,6 +23,26 @@ static fromArray(arr){
     }
     
     return m;
+}
+
+static subtract(a, b){
+    
+    if(a.rows !== b.rows || a.cols !==b.cols){
+       // console.log('Columns and Rows of A must match Columns and Rows of B.');
+        return;
+    }
+    //return a new Matrix a-b
+    return new Matrix(a.rows, a.cols)
+      .map((_, i, j) => a.data[i][j] - b.data[i][j]);
+    
+      // gamle før gothub
+    /*let result = new Matrix(a.rows, a.cols);
+    for (let i = 0; i < result.rows; i++){
+        for (let j = 0; j < result.cols; j++){
+           result.data[i][j] = a.data[i][j] - b.data[i][j];
+        }
+   }
+   return result;*/
 }
 
 toArray(){
@@ -60,12 +82,12 @@ add (n){
 }
 
 
-transpose(){
-    let result = new Matrix(this.cols, this.rows);
+static transpose(matrix){
+    let result = new Matrix(matrix.cols, matrix.rows);
 
-    for (let i = 0; i < this.rows; i++){
-            for (let j = 0; j < this.cols; j++){
-                result.data[j][i] = this.data[i][j];
+    for (let i = 0; i < matrix.rows; i++){
+            for (let j = 0; j < matrix.cols; j++){
+                result.data[j][i] = matrix.data[i][j];
             }
          }
          return result;
@@ -78,7 +100,7 @@ static multiply(a, b){
     // matrix product
         if(a.cols !== b.rows){
             
-           console.log('Columns of A must match rows of B')
+           //console.log('Columns of A must match rows of B')
             return undefined;
         }
 
@@ -94,10 +116,30 @@ static multiply(a, b){
                 result.data[i][j] = sum;
             }
         }
-        console.log(result);
+        //console.log(result);
         return result;
 
 }
+  multiply(n) {
+    if (n instanceof Matrix) {
+      if (this.rows !== n.rows || this.cols !== n.cols) {
+       // console.log('Columns and Rows of A must match Columns and Rows of B.');
+        return;
+      }
+
+      // hadamard product
+      return this.map((e, i, j) => e * n.data[i][j]);
+    } else {
+      // Scalar product
+      return this.map(e => e * n);
+    }
+  }
+
+    static map(matrix, func) {
+    // Apply a function to every element of matrix
+    return new Matrix(matrix.rows, matrix.cols)
+      .map((e, i, j) => func(matrix.data[i][j], i, j));
+  }
 
 map(func){
    
@@ -109,6 +151,7 @@ map(func){
             this.data[i][j] = func(val, i, j);
             }
         }
+        return this;
     }
 
     print(){
