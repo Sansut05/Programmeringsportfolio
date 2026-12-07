@@ -1,5 +1,5 @@
 let table           // Her gemmer vi den rå CSV fil fra p5's loadTable
-let data = []       // Her gemmer vi vores rensede data (objekter med x, y, label)
+let data = []       // Her gemmer vi vores rensede data 
 
 let TrainingSet = []
 
@@ -63,6 +63,21 @@ function cleanData(){
         // featV = Number()
         let targetV = Number(row.get("Winner"));
         
+       let pokemon1 = Number(row.get("First_pokemon_id"));
+      // let pokemon2 = Number(row.get(" Second_pokemon_id")) 
+        if( pokemon1 === targetV){
+             targetV = 1
+         console.log("one winn")
+            //console.log(targetV,"værdi")
+            select('#Winner').html("win")
+
+        }else{
+            targetV = 0
+            console.log("to win")
+            //console.log(targetV,"værdi")
+            select('#Winner').html("los")
+        }
+        
         if(inputFirst.every(feature =>!isNaN(feature)) && inputSecond.every(feature=> !isNaN(feature)) && !isNaN(targetV))
             {
                 
@@ -76,6 +91,10 @@ function cleanData(){
     console.log("Winner:", data[0].targetV);
     console.log(data[1]);
     
+      //var ba = Object.keys(targetV)
+      //var Winner = ba
+      
+      select('#Winner').html()
 }
 
 function shuffleData(){
@@ -117,6 +136,7 @@ function normalizeData(){
     console.log("Min:", min);
     console.log("Max:", max);
 }
+    
      // min og max ud
 
 

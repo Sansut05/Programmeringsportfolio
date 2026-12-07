@@ -1,3 +1,4 @@
+var currentPage = 'page1'
 
 let training_data =[
 {
@@ -28,6 +29,7 @@ let training_data =[
 
 
 function  setup() {
+   
    
    cleanData()
    shuffleData()
