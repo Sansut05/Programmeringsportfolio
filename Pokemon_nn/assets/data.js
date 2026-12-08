@@ -1,10 +1,10 @@
 let table           // Her gemmer vi den rå CSV fil fra p5's loadTable
 let data = []       // Her gemmer vi vores rensede data 
 
-let TrainingSet = []
 
 
-
+let sets 
+let normalizedTrainingSet
 let minMaxValues = []
 let Trainfile = './assets/train2.csv'
 
@@ -39,14 +39,7 @@ function preload() {
 }
 
 
-function setup() {
-    console.log("CSV indlæst:", table);
-    console.log("Antal rækker:", table.getRowCount());
-    console.log("Kolonner:", table.columns);
-    
-    
-    // cleanData()
-}
+
 
 function cleanData(){ 
     let rows = table.rows
@@ -63,14 +56,14 @@ function cleanData(){
         // featV = Number()
         let targetV = Number(row.get("Winner"));
         
-       let pokemon1 = Number(row.get("First_pokemon_id"));
-      // let pokemon2 = Number(row.get(" Second_pokemon_id")) 
+        let pokemon1 = Number(row.get("First_pokemon_id"));
+        // let pokemon2 = Number(row.get(" Second_pokemon_id")) 
         if( pokemon1 === targetV){
-             targetV = 1
-         console.log("one winn")
+            targetV = 1
+            console.log("one winn")
             //console.log(targetV,"værdi")
             select('#Winner').html("win")
-
+            
         }else{
             targetV = 0
             console.log("to win")
@@ -82,39 +75,50 @@ function cleanData(){
             {
                 
                 return { inputFirst, inputSecond, targetV };
-       }
-       
-    }).filter(p => p);
-    console.log("Antal rækker:", data.length);
-    console.log("Første Pokémon:", data[0].inputFirst);
-    console.log("Anden Pokémon:", data[0].inputSecond);
-    console.log("Winner:", data[0].targetV);
-    console.log(data[1]);
+            }
+            
+        }).filter(p => p);
+        console.log("Antal rækker:", data.length);
+        console.log("Første Pokémon:", data[0].inputFirst);
+        console.log("Anden Pokémon:", data[0].inputSecond);
+        console.log("Winner:", data[0].targetV);
+        console.log(data[1]);
+        
+        //var ba = Object.keys(targetV)
+        //var Winner = ba
+        
+        select('#Winner').html()
+    }
     
-      //var ba = Object.keys(targetV)
-      //var Winner = ba
-      
-      select('#Winner').html()
-}
-
-function shuffleData(){
-    data = shuffle(data)
-    console.log("Data shuffled:", data.length); 
-}
-function splitData(){
-     TrainingSet = data.slice(0,data.length*0.7);
-    console.log("Antal rækker:", TrainingSet.length);
-    //const ValidatnonSet = data
-    //const TestSet = data
+    function shuffleData(){
+        data = shuffle(data)
+        console.log("Data shuffled:", data.length); 
+        return data;
+    }
+    function splitData(data){
+        let TrainingSet = data.slice(0,data.length*0.7);
+        
+        let ValidationSet = data.slice(data.length *0.7, data.length * 0.9);
+        
+        
+        let TestSet = data.slice(data.length * 0.9);
+        
+        
+        //const ValidatnonSet = data
+        //const TestSet = data
+        return{TrainingSet,ValidationSet,TestSet}
+        
+    }
     
-}
 
+   
+    
 function normalize(value, min, max) {
     return (value - min) / (max - min);
 }
 
-function normalizeData(){
-
+function normalizeData(TrainingSet,ValidationSet,TestSet){
+console.log("Modtaget TrainingSet:", TrainingSet);
     for (let i = 2; i <= 7; i++) {
 
     let values = TrainingSet.flatMap(p => [
@@ -127,15 +131,19 @@ function normalizeData(){
 
     minMaxValues[i] = {min, max};
 
-    TrainingSet.forEach(p => {
-        p.inputFirst[i] = normalize(p.inputFirst[i], min, max);
-        p.inputSecond[i] = normalize(p.inputSecond[i], min, max);
+    [TrainingSet,ValidationSet,TestSet].forEach(set => {
+        set.forEach(p =>{
+
+            p.inputFirst[i] = normalize(p.inputFirst[i], min, max);
+            p.inputSecond[i] = normalize(p.inputSecond[i], min, max);
+        })
     })
 
     console.log("Feature:", featV[i]);
     console.log("Min:", min);
     console.log("Max:", max);
 }
+    return TrainingSet;
     
      // min og max ud
 

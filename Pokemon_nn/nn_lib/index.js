@@ -33,8 +33,21 @@ function  setup() {
    
    cleanData()
    shuffleData()
-   splitData()
-   normalizeData()
+   sets = splitData(data);
+       console.log("Sets:", sets);
+    console.log("TrainingSet:", sets.TrainingSet);
+   normalizedTrainingSet = normalizeData(sets.TrainingSet, sets.ValidationSet, sets.TestSet)
+    console.log("TrainingSet:", sets.TrainingSet.length);
+    console.log("v:", sets.ValidationSet.length);
+    console.log("Test:", sets.TestSet.length);
+   //splitData()
+   //normalizeData()
+       console.log(
+        "Samlet antal:",
+        sets.TrainingSet.length +
+        sets.ValidationSet.length +
+        sets.TestSet.length
+    );
    let nn = new NeuralNetwork(2,2, 1);
 
    for (let i=0; i<50000;i++) {
