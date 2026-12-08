@@ -13,3 +13,7 @@
 #page1{
     background-color: aquamarine;
 }
+
+input [type='checkboxe'], label{
+display: inline;
+}
