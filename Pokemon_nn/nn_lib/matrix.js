@@ -136,6 +136,7 @@ static multiply(a, b){
   }
 
     static map(matrix, func) {
+        
     // Apply a function to every element of matrix
     return new Matrix(matrix.rows, matrix.cols)
       .map((e, i, j) => func(matrix.data[i][j], i, j));
